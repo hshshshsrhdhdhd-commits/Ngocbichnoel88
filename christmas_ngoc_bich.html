@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10131c">
+<title>Merry Christmas, Ngọc Bích ♡</title>
+<style>
+:root{--gold:#f2d49a;--cream:#fff2dc;--ink:#171923;--wine:#713842}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;background:#10131c;color:var(--cream);font-family:Georgia,"Times New Roman",serif}
+body{overflow:hidden}
+button{font:inherit}
+.scene{display:none;position:relative;width:100%;height:100svh;min-height:420px;overflow:hidden}
+.scene.active{display:flex}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.flake{position:absolute;top:-12px;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(28px,110vh,0)}}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.btn{border:1px solid #e8c98b;color:#24191b;background:linear-gradient(135deg,#f9e7bd,#c99b5b);padding:12px 24px;border-radius:999px;cursor:pointer;box-shadow:0 8px 28px #0006;transition:.25s}
+.btn:active{transform:scale(.97)}
+.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.intro{align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 60%,#56343b 0%,#252331 48%,#10131c 100%)}
+.intro:before,.intro:after{content:"";position:absolute;inset:8% 7%;border:1px solid #f0d39a35;pointer-events:none}
+.intro:after{inset:11% 9%;border-color:#f0d39a20}
+.intro-content{position:relative;z-index:2;padding:24px;width:min(900px,92vw)}
+.intro h1{font-weight:normal;font-size:clamp(34px,6vw,72px);line-height:1.08;margin:18px 0 8px;text-shadow:0 5px 28px #0008}
+.intro h1 span{display:block;color:var(--gold);font-style:italic;font-size:.78em;margin-top:8px}
+.intro .sub{font:13px Arial,sans-serif;letter-spacing:.08em;color:#e6d3cb;margin:16px 0 28px}
+.giftbox{font-size:clamp(48px,8vw,82px);filter:drop-shadow(0 10px 20px #0008);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+.intro .hint{font:10px Arial,sans-serif;color:#d9c4b7a8;margin-top:16px;letter-spacing:.12em}
+.room-scene{align-items:center;justify-content:center;background:linear-gradient(180deg,#111827 0%,#263044 48%,#241a20 100%)}
+.window{position:absolute;left:8%;top:9%;width:25%;height:48%;border:9px solid #50352e;background:linear-gradient(#18283c,#516078 70%,#d9b78c);box-shadow:0 0 0 2px #b88c60,0 0 45px #c4d9ef20;overflow:hidden}
+.window:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:5px;background:#563b32}
+.window:after{content:"";position:absolute;top:52%;left:0;right:0;height:5px;background:#563b32}
+.moon{position:absolute;width:36px;height:36px;border-radius:50%;background:#f5e5bd;right:18%;top:15%;box-shadow:0 0 28px #f5e5bd88}
+.room-glow{position:absolute;bottom:-20%;left:25%;width:55%;height:60%;background:radial-gradient(ellipse,#e78b43 0%,#b45a382c 42%,transparent 70%);filter:blur(12px)}
+.wall-lights{position:absolute;top:7%;right:8%;width:42%;height:15%;border-top:2px solid #6e7655;border-radius:50%;transform:rotate(-5deg)}
+.wall-lights:after{content:"";position:absolute;inset:-3px 0 auto;height:30px;background:radial-gradient(circle at 5% 60%,#ffd88a 0 3px,transparent 5px),radial-gradient(circle at 22% 35%,#d95c57 0 3px,transparent 5px),radial-gradient(circle at 40% 65%,#ffd88a 0 3px,transparent 5px),radial-gradient(circle at 60% 35%,#d95c57 0 3px,transparent 5px),radial-gradient(circle at 80% 65%,#ffd88a 0 3px,transparent 5px),radial-gradient(circle at 97% 35%,#d95c57 0 3px,transparent 5px);filter:drop-shadow(0 0 5px #ffcf78)}
+.tree{position:absolute;right:8%;bottom:7%;font-size:clamp(100px,17vw,190px);filter:drop-shadow(0 0 20px #e6b86a33)}
+.present{position:absolute;right:26%;bottom:7%;font-size:clamp(38px,6vw,66px)}
+.fireplace{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:min(390px,42vw);height:48%;min-height:190px;max-height:310px;background:linear-gradient(90deg,#352326,#50332e,#352326);border:12px solid #79533e;border-bottom-width:18px;box-shadow:inset 0 0 35px #000,0 14px 45px #0008}
+.mantel{position:absolute;top:-20px;left:-7%;width:114%;height:20px;background:linear-gradient(#a77a59,#60402f);border-radius:4px;box-shadow:0 7px 12px #0008}
+.flame{position:absolute;bottom:23px;left:50%;width:58px;height:112px;transform:translateX(-50%);border-radius:55% 45% 48% 52%/70% 70% 30% 30%;background:linear-gradient(to top,#f7d35b,#ff872e 55%,#df4930 82%,transparent);filter:drop-shadow(0 0 18px #ff9a35);transform-origin:bottom;animation:flicker .75s ease-in-out infinite alternate}
+.flame:after{content:"";position:absolute;bottom:0;left:15px;width:28px;height:65px;border-radius:50%;background:#fff0a5}
+.flame.small{width:39px;height:78px;left:34%;animation-delay:-.3s;opacity:.9}
+.flame.small.right{left:67%;animation-delay:-.5s}
+.logs{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);width:145px;height:15px;border-radius:10px;background:#4a2920;box-shadow:0 5px #211718}
+@keyframes flicker{to{scale:1.08 .94;rotate:4deg}}
+.room-copy{position:absolute;z-index:2;top:9%;left:38%;width:36%;text-align:center}
+.room-copy h2{font-weight:normal;color:var(--gold);font-size:clamp(23px,3.5vw,42px);margin:12px 0}
+.room-copy p{font:13px/1.7 Arial,sans-serif;color:#ead9ce}
+.room-bottom{position:absolute;z-index:3;bottom:3%;left:50%;transform:translateX(-50%);text-align:center;width:100%}
+.room-bottom .btn{padding:10px 22px}
+.letter-scene{align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 15%,#65404a,#292330 58%,#11131b)}
+.envelope{position:absolute;z-index:2;width:min(440px,76vw);height:min(285px,54vh);background:#e9d3ad;border:1px solid #c7a878;box-shadow:0 20px 60px #0008;display:flex;align-items:center;justify-content:center;color:#70443d;cursor:pointer;transition:opacity .7s,transform .7s}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.7%,#c9ad82 50%,transparent 50.5%),linear-gradient(35deg,transparent 49.7%,#d5bc91 50%,transparent 50.5%);opacity:.75}
+.envelope .seal{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;background:#9c3944;color:#ffe8c6;display:grid;place-items:center;font-size:25px;box-shadow:0 4px 12px #0003}
+.envelope .env-label{position:absolute;top:22px;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.envelope.open{opacity:0;transform:translateY(30px) scale(1.08);pointer-events:none}
+.letter-card{width:min(650px,90vw);max-height:82svh;overflow:auto;background:linear-gradient(145deg,#fff5df,#ead5b1);color:#4b3028;padding:clamp(22px,4vw,42px);box-shadow:0 22px 70px #0009;border:1px solid #d6b982;opacity:0;transform:translateY(20px);transition:.8s;position:relative}
+.letter-card.show{opacity:1;transform:none}
+.letter-card:before{content:"";position:absolute;inset:9px;border:1px solid #cda977;pointer-events:none}
+.letter-card .small{text-align:center;font:10px Arial,sans-serif;letter-spacing:.25em;color:#9a644d;text-transform:uppercase}
+.letter-card h2{text-align:center;font-size:clamp(25px,4vw,39px);font-weight:normal;color:#9e3942;margin:13px 0 20px}
+.letter-card p{font-size:clamp(15px,2vw,18px);line-height:1.75;margin:0 0 12px}
+.signature{text-align:right;color:#9e3942;font-size:21px;font-style:italic;margin-top:18px}
+.endnote{text-align:center;color:#8e6b55;font:9px Arial,sans-serif;letter-spacing:.15em;margin-top:17px}
+.ui{position:fixed;z-index:20;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.ui button{pointer-events:auto;border:1px solid #c6a16c;background:#171923d9;color:#f8e7c8;border-radius:30px;padding:9px 14px;cursor:pointer;font:12px Arial,sans-serif}
+.ui .right{display:flex;gap:8px}
+.music-note{font-size:13px}
+.hidden{display:none!important}
+@media (orientation:portrait){
+ .room-copy{top:7%;left:8%;width:84%}
+ .window{top:28%;left:5%;width:32%;height:30%}
+ .fireplace{width:64vw;height:30%;bottom:12%}
+ .tree{right:2%;bottom:12%;font-size:100px}
+ .present{right:67%;bottom:10%}
+ .wall-lights{top:24%;right:4%;width:45%}
+ .room-bottom{bottom:3%}
+ .letter-card{max-height:76svh}
+ .intro h1{font-size:clamp(32px,9vw,54px)}
+}
+@media (max-height:520px) and (orientation:landscape){
+ .intro-content{padding:10px}.intro h1{font-size:42px;margin:8px}
+ .giftbox{font-size:46px}.intro .sub{margin:8px 0 15px}
+ .fireplace{height:42%;bottom:6%}.room-copy{top:5%}.room-copy p{margin:5px}
+ .letter-card{max-height:88svh;padding:18px 28px}.letter-card p{line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="scene intro active" id="intro">
+ <div class="snow"></div>
+ <div class="intro-content">
+  <div class="kicker">A little Christmas surprise</div>
+  <div class="giftbox">🎁</div>
+  <h1>Phan Đức Bảo Bảo <span>♡ Dương Thị Ngọc Bích</span></h1>
+  <div class="sub">Một món quà nhỏ, dành riêng cho em.</div>
+  <button class="btn" onclick="startGift()">Mở món quà ♡</button>
+  <div class="hint">25 DECEMBER · MADE WITH LOVE</div>
+ </div>
+</section>
+
+<section class="scene room-scene" id="room">
+ <div class="snow"></div><div class="moon"></div><div class="window"></div><div class="wall-lights"></div><div class="room-glow"></div>
+ <div class="tree">🎄</div><div class="present">🎁</div>
+ <div class="room-copy">
+  <div class="kicker">December · Christmas night</div>
+  <h2>Một mùa Giáng Sinh ấm áp</h2>
+  <p>Ngoài kia trời có lạnh, mong căn phòng nhỏ này mang đến cho vo một chút ấm áp và bình yên.</p>
+ </div>
+ <div class="fireplace"><div class="mantel"></div><div class="flame"></div><div class="flame small"></div><div class="flame small right"></div><div class="logs"></div></div>
+ <div class="room-bottom"><button class="btn" onclick="openLetter()">Đọc thư của Bảo Bảo ✉</button></div>
+</section>
+
+<section class="scene letter-scene" id="letter">
+ <div class="snow"></div>
+ <div class="envelope" id="envelope" onclick="revealLetter()">
+  <div class="env-label">To Ngọc Bích · with love</div><div class="seal">♡</div>
+ </div>
+ <article class="letter-card" id="letterCard">
+  <div class="small">To my favorite person · 25 December</div>
+  <h2>Merry Christmas, vo ơi! ♡</h2>
+  <p>Anh rất vui vì lại được viết thư cho em trong những dịp đặc biệt như này.</p>
+  <p>Năm nay Noel lạnh lắm, muốn nắm tay vo thật nhưng vẫn chưa được vo ạ.</p>
+  <p>Chúc em có một mùa Noel thật vui vẻ, hạnh phúc và luôn cười như này nhé. Và đặc biệt là hạnh phúc bên người thân, gia đình và cả mình nữa!!!</p>
+  <div class="signature">Bảo Bảo yêu Ngọc Bích ♡</div>
+  <div class="endnote">MADE WITH LOVE · JUST FOR YOU</div>
+ </article>
+</section>
+
+<div class="ui hidden" id="ui">
+ <button onclick="go('intro')">↶ Từ đầu</button>
+ <div class="right">
+  <button onclick="toggleMusic()" id="musicButton"><span class="music-note">♫</span> Nhạc: bật</button>
+  <button onclick="go('room')">Căn phòng</button>
+ </div>
+</div>
+<script>
+const ids=['intro','room','letter'];
+let audioCtx=null,master=null,musicTimer=null,musicOn=false,step=0;
+const melody=[659.25,783.99,880,783.99,659.25,587.33,523.25,587.33,659.25,783.99,659.25,587.33,523.25,587.33,659.25,523.25];
+function note(freq,when,duration){
+ if(!audioCtx||!master)return;
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.type='sine';osc.frequency.setValueAtTime(freq,when);
+ gain.gain.setValueAtTime(0.0001,when);
+ gain.gain.exponentialRampToValueAtTime(.055,when+.025);
+ gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+ osc.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+duration+.03);
+}
+function startMusic(){
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return;
+ if(!audioCtx){audioCtx=new AC();master=audioCtx.createGain();master.gain.value=.32;master.connect(audioCtx.destination)}
+ audioCtx.resume();musicOn=true;document.getElementById('musicButton').innerHTML='♫ Nhạc: bật';
+ if(musicTimer)clearInterval(musicTimer);
+ musicTimer=setInterval(()=>{
+  const now=audioCtx.currentTime;
+  note(melody[step%melody.length],now,.75);
+  if(step%4===0)note(melody[(step+4)%melody.length]/2,now,.95);
+  step++;
+ },620);
+}
+function stopMusic(){
+ musicOn=false;if(musicTimer)clearInterval(musicTimer);musicTimer=null;
+ if(master)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.12);
+ document.getElementById('musicButton').innerHTML='♫ Nhạc: tắt';
+}
+function toggleMusic(){
+ if(!musicOn){if(master)master.gain.setTargetAtTime(.32,audioCtx.currentTime,.15);startMusic()}
+ else stopMusic();
+}
+function go(id){
+ ids.forEach(x=>document.getElementById(x).classList.toggle('active',x===id));
+ document.getElementById('ui').classList.toggle('hidden',id==='intro');
+ window.scrollTo(0,0);
+}
+function startGift(){startMusic();go('room')}
+function openLetter(){go('letter');document.getElementById('envelope').classList.remove('open');document.getElementById('letterCard').classList.remove('show')}
+function revealLetter(){
+ document.getElementById('envelope').classList.add('open');
+ setTimeout(()=>document.getElementById('letterCard').classList.add('show'),450);
+}
+document.querySelectorAll('.snow').forEach(layer=>{
+ for(let i=0;i<48;i++){
+  const f=document.createElement('i');f.className='flake';
+  f.style.left=Math.random()*100+'%';f.style.animationDuration=(8+Math.random()*12)+'s';
+  f.style.animationDelay=(-Math.random()*18)+'s';f.style.opacity=(.2+Math.random()*.65).toFixed(2);
+  f.style.transform=`scale(${(.5+Math.random()*1.3).toFixed(2)})`;layer.appendChild(f);
+ }
+});
+</script>
+</body>
+</html>
